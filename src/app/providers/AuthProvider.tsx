@@ -1,9 +1,22 @@
-import { useAuth } from '@/features/auth';
+import { setUser, useAuth } from '@/features/auth';
 import { Spinner } from '@heroui/react';
-import type { PropsWithChildren } from 'react';
+import { useEffect, type PropsWithChildren } from 'react';
+import { useAppDispatch } from '../store';
+import { supabase } from '@/shared/api/supabase';
 
 export const AuthProvider = ({ children }: PropsWithChildren) => {
+  const dispatch = useAppDispatch();
   const { isLoading } = useAuth();
+
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      dispatch(setUser(session?.user ?? null));
+    });
+
+    return () => subscription.unsubscribe();
+  }, [dispatch]);
 
   if (isLoading) {
     return (
