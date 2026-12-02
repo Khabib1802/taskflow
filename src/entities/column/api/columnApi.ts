@@ -55,7 +55,10 @@ export const columnApi = baseApi.injectEndpoints({
         if (error) return { error: { message: error.message } };
         return { data: id };
       },
-      invalidatesTags: [{ type: 'Columns', id: 'LIST' }],
+      invalidatesTags: [
+        { type: 'Columns', id: 'LIST' },
+        { type: 'Tasks', id: 'LIST' },
+      ],
     }),
 
     reorderColumns: builder.mutation<Column[], Column[]>({
