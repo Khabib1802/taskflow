@@ -16,9 +16,9 @@ const priorityColors: Record<Priority, 'success' | 'warning' | 'danger'> = {
 };
 
 const priorityLabels: Record<Priority, string> = {
-  low: 'Низкий',
-  medium: 'Средний',
-  high: 'Высокий',
+  low: 'Low',
+  medium: 'Medium',
+  high: 'High',
 };
 
 export const TaskCard = ({ task, onEdit, onDelete }: TaskCardProps) => {
@@ -41,19 +41,19 @@ export const TaskCard = ({ task, onEdit, onDelete }: TaskCardProps) => {
             </Button>
             <Dropdown.Popover>
               <Dropdown.Menu
-                aria-label="Действия с задачей"
+                aria-label="Task actions"
                 onAction={(key) => {
                   if (key === 'edit') onEdit(task);
                   if (key === 'delete') onDelete(task.id);
                 }}
               >
-                <Dropdown.Item id="edit" textValue="Редактировать">
+                <Dropdown.Item id="edit" textValue="Edit">
                   <Pencil size={14} />
-                  <Label>Редактировать</Label>
+                  <Label>Edit</Label>
                 </Dropdown.Item>
-                <Dropdown.Item id="delete" textValue="Удалить" variant="danger">
+                <Dropdown.Item id="delete" textValue="Delete" variant="danger">
                   <Trash2 size={14} className="text-danger" />
-                  <Label>Удалить</Label>
+                  <Label>Delete</Label>
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>

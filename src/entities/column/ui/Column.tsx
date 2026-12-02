@@ -39,19 +39,19 @@ export const Column = ({
           </Button>
           <Dropdown.Popover>
             <Dropdown.Menu
-              aria-label="Действия с колонкой"
+              aria-label="Column actions"
               onAction={(key) => {
                 if (key === 'rename') onEditColumn(column);
                 if (key === 'delete') onDeleteColumn(column.id);
               }}
             >
-              <Dropdown.Item id="rename" textValue="Переименовать">
+              <Dropdown.Item id="rename" textValue="Rename">
                 <Pencil size={14} />
-                <Label>Переименовать</Label>
+                <Label>Rename</Label>
               </Dropdown.Item>
-              <Dropdown.Item id="delete" textValue="Удалить" variant="danger">
+              <Dropdown.Item id="delete" textValue="Delete" variant="danger">
                 <Trash2 size={14} className="text-danger" />
-                <Label>Удалить</Label>
+                <Label>Delete</Label>
               </Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown.Popover>
@@ -71,7 +71,7 @@ export const Column = ({
         onPress={() => onAddTask(column.id)}
       >
         <Plus size={16} />
-        Добавить задачу
+        Add task
       </Button>
     </div>
   );
