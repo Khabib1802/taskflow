@@ -1,5 +1,6 @@
 import { Button } from '@heroui/react';
 import { useAuth } from '@/features/auth';
+import { TaskFormPlayground } from './task-form-playground/ui/TaskFormPlayground';
 
 export const BoardPage = () => {
   const { user, signOut } = useAuth();
@@ -11,6 +12,7 @@ export const BoardPage = () => {
       <Button variant="danger-soft" className="mt-4" onClick={signOut}>
         Log Out
       </Button>
+      <TaskFormPlayground></TaskFormPlayground>
     </div>
   );
 };
